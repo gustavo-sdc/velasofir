@@ -113,14 +113,14 @@ export function ProductGrid({ items }: { items: Product[] }) {
       <div className="grid grid-cols-1 gap-x-3 gap-y-6 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-9 xl:grid-cols-4">
         {shown.map((product) => (
           <Link
-            className="group relative isolate block min-w-0 overflow-hidden rounded-[0.75rem] bg-[#e8e6e0] shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className="product-tilt-3d group relative isolate block min-w-0 overflow-hidden rounded-[0.75rem] bg-[#e8e6e0] shadow-sm"
             key={product.id}
             href={`/velas/${product.slug}`}
           >
             <div className="relative aspect-[4/5] overflow-hidden">
               {product.image ? (
                 <img
-                  className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                  className="absolute inset-0 size-full object-cover"
                   src={product.image}
                   alt={product.name}
                   loading="lazy"

@@ -12,11 +12,14 @@
   --sans: "Manrope", Arial, sans-serif;
   color: var(--ink);
   background: var(--paper);
-  font-family: var(--serif);
+  font-family: var(--sans);
 }
 .storefront h1,
 .storefront h2,
-.storefront h3 {
+.storefront h3,
+.storefront h4,
+.storefront h5,
+.storefront h6 {
   @apply [font-family:var(--serif)] [letter-spacing:-0.035em] [font-weight:400];
 }
 .storefront em {
@@ -249,13 +252,16 @@
   @apply [width:8.125rem] [mix-blend-mode:multiply];
 }
 .storefront .footer-grid p {
-  @apply [font-size:0.6875rem] [line-height:1.9];
+  @apply [font-size:0.8125rem] [line-height:1.8];
 }
 .storefront .footer-grid h2 {
-  @apply [font-family:var(--sans)] [font-weight:600] [font-size:0.625rem] [letter-spacing:0.07em];
+  @apply [font-family:var(--sans)] [font-weight:600] [font-size:0.75rem] [letter-spacing:0.07em];
+}
+.storefront .footer-grid > div > a:not(.wordmark) {
+  font-size: 0.8125rem;
 }
 .storefront .footer-bottom {
-  @apply [font-size:0.5rem] [border-color:var(--line)] [padding-block:1.25rem];
+  @apply [font-size:0.625rem] [border-color:var(--line)] [padding-block:1.25rem];
 }
 .storefront .page-heading {
   @apply [padding-block:1.125rem_3rem];
@@ -1891,8 +1897,17 @@
 }
 
 /* Tipografia, cartões e ações alinhados à identidade visual do site Ofir. */
-.storefront :is(h1, h2, h3, nav, button, .button, .filter, .eyebrow, .status) {
+.storefront :is(nav, button, .button, .filter, .eyebrow, .status) {
   font-family: var(--sans);
+}
+.storefront :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--serif);
+}
+.storefront .eyebrow {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.17em;
+  line-height: 1.25;
 }
 .storefront .site-header nav {
   gap: 1.75rem;
@@ -2021,7 +2036,7 @@
 .storefront .header-actions .header-action-button {
   color: #171717;
   font-family: var(--sans);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   letter-spacing: 0;
 }
 .storefront .header-popover,
@@ -2093,7 +2108,7 @@
     padding: 0.4375rem 0.6875rem !important;
   }
   .storefront .header-actions .header-action-button {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
   }
 }
 .customer-journey {

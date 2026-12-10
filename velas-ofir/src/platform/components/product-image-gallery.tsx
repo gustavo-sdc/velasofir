@@ -62,7 +62,7 @@ export function ProductImageGallery({
           aria-label={`Galeria de imagens de ${name}`}
         >
           {images.map((image, index) => (
-            <figure className="relative m-0 aspect-[4/3] w-[84%] shrink-0 snap-center overflow-hidden rounded-lg bg-[#f2f1ee] md:aspect-[16/10] md:w-[44%]" key={`${image}-${index}`}>
+            <figure className="product-tilt-3d relative m-0 aspect-[4/3] w-[84%] shrink-0 snap-center overflow-hidden rounded-lg bg-[#f2f1ee] md:aspect-[16/10] md:w-[44%]" key={`${image}-${index}`}>
               <img
                 className="size-full object-cover"
                 src={image}

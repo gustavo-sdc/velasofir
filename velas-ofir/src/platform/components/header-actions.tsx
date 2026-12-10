@@ -114,7 +114,7 @@ export function HeaderActions() {
               </span>
             )}
           </span>
-          <span>Carrinho</span>
+          <span>Sacola</span>
           <ChevronDown size={13} aria-hidden="true" />
         </button>
         {openMenu === "cart" && (
@@ -122,12 +122,12 @@ export function HeaderActions() {
             className="header-popover header-cart-popover"
             id="header-cart-menu"
             role="dialog"
-            aria-label="carrinho de compras"
+            aria-label="sacola de compras"
           >
             <div className="header-popover-heading">
               <div>
                 <span className="eyebrow">Sua seleção</span>
-                <h2>Carrinho ({count})</h2>
+                <h2>Sacola ({count})</h2>
               </div>
               <button
                 className="header-popover-close"
@@ -170,7 +170,7 @@ export function HeaderActions() {
                           </strong>
                           <button
                             type="button"
-                            aria-label={`Retirar ${item.name} da carrinho`}
+                            aria-label={`Retirar ${item.name} da sacola`}
                             onClick={() => void removeItem(item)}
                           >
                             Retirar
@@ -194,7 +194,7 @@ export function HeaderActions() {
               </>
             ) : (
               <div className="header-cart-empty">
-                <p>Seu carrinho está vazio.</p>
+                <p>Sua sacola está vazia.</p>
                 <Link href="/loja" onClick={() => setOpenMenu(null)}>
                   Explorar a loja
                 </Link>
@@ -236,7 +236,7 @@ export function HeaderActions() {
               Minhas compras
             </Link>
             <Link href="/carrinho" onClick={() => setOpenMenu(null)}>
-              Minha carrinho
+              Minha sacola
             </Link>
             <Link href="/conta/acessar" onClick={() => setOpenMenu(null)}>
               Entrar ou criar conta

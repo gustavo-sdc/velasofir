@@ -3,37 +3,6 @@ import Image from "next/image";
 import logo from "@/assets/brand/ofir-logo-white-bg.png";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "../site";
-import { HeaderActions } from "./header-actions";
-export function Header() {
-  return (
-    <>
-      <div className="announcement">
-        Criada para criar.{" "}
-        <span>Tesouros em formato de velas.</span>
-      </div>
-      <header className="site-header">
-        <div className="header-inner">
-          <Link href="/" className="wordmark" aria-label="Ofir, página inicial">
-            <Image
-              src={logo}
-              alt="OFIR."
-              priority
-              sizes="(max-width: 48rem) 24vw, 8vw"
-            />
-          </Link>
-          <nav aria-label="Navegação principal">
-            <Link href="/">Início</Link>
-            <Link href="/loja">Loja</Link>
-            <Link href="/workshops">Workshops</Link>
-            <Link href="/conteudos">Inspire-se</Link>
-            <Link href="/sobre">A Ofir</Link>
-          </nav>
-          <HeaderActions />
-        </div>
-      </header>
-    </>
-  );
-}
 export function Footer() {
   return (
     <footer className="site-footer">

@@ -73,7 +73,7 @@ export default async function Admin() {
         session.db
           .from("products")
           .select(
-            "id,name,slug,description,collection,image,images,price,status,stock_quantity,accepts_orders,production_days,published,payment_preference",
+            "id,name,slug,description,collection,image,images,price,status,stock_quantity,accepts_orders,production_days,published,highlight,payment_preference",
           )
           .order("order"),
         session.db

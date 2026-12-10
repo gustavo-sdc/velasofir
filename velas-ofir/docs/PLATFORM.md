@@ -94,7 +94,7 @@ Migração `20261112211555_product_image_upload.sql` aplicada em 12/11/2026: buc
 
 ## Identidade visual pública
 
-Restilização baseada na referência do Instagram fornecida pelo responsável: logo original, branco/preto e dourado discreto, tipografia serifada, composição editorial e fotografias reais em destaque. A composição da home usa mídias locais em `public/media/`, com nomes documentados em `public/media/README.md`. O banner de experiências usa vídeo MP4 local. A camada `src/app/brand.css` é limitada à área pública (`.storefront`). Mantidos uploads no painel, fotos de produto centralizadas com cover e a LP com banner de até 60% da tela e cartões sobrepostos.
+Restilização baseada na referência do Instagram fornecida pelo responsável: logo original, branco/preto e dourado discreto, tipografia serifada, composição editorial e fotografias reais em destaque. A primeira sessão da home usa nome e foto dos produtos publicados com `highlight=true`; o campo já existe em `products`, com padrão `false`, desde a migration `20261112195735_platform_foundation.sql`. O banner de experiências usa vídeo MP4 local. A camada `src/app/brand.css` é limitada à área pública (`.storefront`). Mantidos uploads no painel, fotos de produto centralizadas com cover e a LP com banner de até 60% da tela e cartões sobrepostos.
 
 ## Blog e publicação editorial
 

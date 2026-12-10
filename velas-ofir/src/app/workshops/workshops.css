@@ -1,0 +1,135 @@
+.workshops-shell #conteudo {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.storefront.workshops-shell .workshops-page {
+  padding-top: 0;
+}
+
+.workshops-feature {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0rem 0 0.25rem;
+  background: #F7F6F2;
+}
+
+.workshops-feature-content {
+  width: calc(100% - 2rem);
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-top: clamp(6rem, 10vh, 8rem);
+}
+
+@media (min-width: 43.75rem) {
+  .workshops-feature-content {
+    width: 80%;
+  }
+}
+
+.workshops-feature-blob {
+  position: absolute;
+  z-index: -1;
+  display: block;
+  width: clamp(18rem, 42vw, 38rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(68px);
+  opacity: 0.48;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.workshops-feature-blob-one {
+  top: -42%;
+  left: -12%;
+  background: #acaa88;
+  animation: workshop-blob-one 19s ease-in-out infinite alternate;
+}
+
+.workshops-feature-blob-two {
+  top: 4%;
+  right: -18%;
+  background: #E5E0D7;
+  animation: workshop-blob-two 23s ease-in-out infinite alternate;
+}
+
+.workshops-feature-blob-three {
+  right: 18%;
+  bottom: -65%;
+  background: #F7F6D2;
+  animation: workshop-blob-three 21s ease-in-out infinite alternate;
+}
+
+.workshops-feature-blob-four {
+  top: 28%;
+  left: 34%;
+  width: clamp(14rem, 30vw, 27rem);
+  background: #E5E0D7;
+  animation: workshop-blob-four 25s ease-in-out infinite alternate;
+}
+
+@keyframes workshop-blob-one {
+  to {
+    transform: translate(12%, 8%) scale(1.12);
+  }
+}
+
+@keyframes workshop-blob-two {
+  to {
+    transform: translate(-10%, 12%) scale(0.9);
+  }
+}
+
+@keyframes workshop-blob-three {
+  to {
+    transform: translate(-12%, -10%) scale(1.08);
+  }
+}
+
+@keyframes workshop-blob-four {
+  to {
+    transform: translate(8%, -12%) scale(1.16);
+  }
+}
+
+@media (max-width: 640px) {
+  .workshops-feature-blob {
+    filter: blur(38px);
+    opacity: 0.42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshops-feature-blob {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+.workshop-typewriter-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: #e84d9b;
+  animation: workshop-cursor-blink 1s steps(2, start) infinite;
+}
+
+@keyframes workshop-cursor-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-typewriter-cursor {
+    animation: none;
+  }
+}
