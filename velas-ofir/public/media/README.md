@@ -14,6 +14,6 @@ A home reconhece automaticamente estes nomes (imagens em WebP, JPG, JPEG ou PNG,
 
 O vídeo toca automaticamente, sem áudio, em loop e dentro da página no celular. Use MP4 com codec H.264 para ampla compatibilidade e prefira um arquivo leve.
 
-Imagens ausentes preservam o fundo da seção. O vídeo é carregado diretamente de `/media/videos/workshop.mp4`; mantenha esse arquivo no projeto. As fotos de produtos do catálogo não são usadas na composição da home. O catálogo da loja continua gerenciado pelo painel.
+Imagens ausentes preservam o fundo da seção. O vídeo é carregado diretamente de `/media/videos/workshop.mp4`; mantenha esse arquivo no projeto. A primeira sessão da home usa as fotos e os nomes dos produtos marcados como destaque no painel.
 
 Depois de adicionar os arquivos, atualize a página durante o desenvolvimento. No site publicado, faça um novo build/deploy. O mapeamento dos nomes está em `src/platform/server/site-media.ts`.

@@ -21,6 +21,7 @@ export interface Product {
   burnTime: string;
   stockQuantity: number | null;
   acceptsOrders: boolean;
+  highlight: boolean;
 }
 export interface Workshop {
   youtube_videos: string[];
@@ -92,6 +93,7 @@ export async function products(): Promise<CatalogResult<Product>> {
             stockQuantity:
               typeof p.stock_quantity === "number" ? p.stock_quantity : null,
             acceptsOrders: p.accepts_orders === true,
+            highlight: p.highlight === true,
           };
         })
         .filter((p) => Number.isFinite(p.price) && p.price >= 0);

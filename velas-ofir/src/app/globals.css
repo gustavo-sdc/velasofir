@@ -3,6 +3,30 @@
 @import "tailwindcss/theme" layer(theme);
 @import "tailwindcss/utilities" layer(utilities);
 
+@utility product-tilt-3d {
+  transform: perspective(80rem) rotateX(0deg) rotateY(0deg);
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: perspective(80rem) rotateX(1.25deg) rotateY(-2deg)
+        translateY(-0.15rem);
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    &:active {
+      transform: perspective(80rem) rotateX(1deg) scale(0.99);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    transform: none;
+  }
+}
+
 :root {
   --paper: #fff;
   --ink: #171717;
@@ -768,7 +792,7 @@ details p {
 @media (max-width: 43.75rem) {
   .container {
 
-    @apply [width:80%];
+    @apply [width:calc(100%_-_2rem)];
   }
   .announcement {
 
@@ -784,7 +808,7 @@ details p {
   }
   .site-header nav {
 
-    @apply [order:3] [width:100%] [justify-content:space-between] [gap:0.625rem] [padding-top:0.75rem] [border-top:0.0625rem_solid_var(--line)] [font-size:0.6875rem];
+    @apply [order:3] [width:100%] [justify-content:space-between] [gap:0.5rem] [padding-top:0.75rem] [border-top:0.0625rem_solid_var(--line)] [font-size:clamp(0.625rem,_2.7vw,_0.6875rem)];
   }
   .bag-link {
 
@@ -800,7 +824,7 @@ details p {
   }
   .hero h1 {
 
-    @apply [font-size:3.875rem];
+    @apply [font-size:clamp(2.75rem,_12vw,_3.875rem)];
   }
   .hero .eyebrow {
 
@@ -840,7 +864,7 @@ details p {
   }
   .section-heading h2 {
 
-    @apply [font-size:2.125rem];
+    @apply [font-size:clamp(1.875rem,_8vw,_2.125rem)];
   }
   .collection-grid,
   .editorial-grid,
@@ -851,7 +875,7 @@ details p {
   }
   .collection-card {
 
-    @apply [min-height:26.25rem];
+    @apply [min-height:22rem] [padding:1.25rem];
   }
   .collection-card img {
 
@@ -936,7 +960,7 @@ details p {
   }
   .detail-copy h1 {
 
-    @apply [font-size:2.625rem];
+    @apply [font-size:clamp(2.125rem,_10vw,_2.625rem)];
   }
   .experience-grid {
 
@@ -952,7 +976,7 @@ details p {
   }
   .article h1 {
 
-    @apply [font-size:2.6875rem];
+    @apply [font-size:clamp(2.125rem,_10vw,_2.6875rem)];
   }
   .article .lead {
 
@@ -1023,5 +1047,67 @@ details p {
 
 /* Ações de pagamento na gestão */
 .admin-table td .filter{display:block;margin-top:0.625rem}.admin-panel .price{font-size:1.5rem;margin:1.25rem 0}.admin-panel select{max-width:100%}
+
+.btn-primary{position:relative;overflow:hidden;border:0;transition:transform .3s ease,box-shadow .3s ease}
+.btn-primary::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 0%,rgba(0,0,0,.05) 50%,transparent 100%);transform:translateX(-100%);transition:transform .5s ease}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.15);background-color:transparent}
+.btn-primary:hover::before{transform:translateX(100%)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+@media(prefers-reduced-motion:reduce){.btn-primary,.btn-primary::before{transition:none}.btn-primary:hover,.btn-primary:active{transform:none}}
+
+@media (max-width: 43.75rem) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .storefront main,
+  .storefront main > * {
+    min-width: 0;
+  }
+
+  .page-content {
+    padding-top: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  .page-heading {
+    padding-block: 0.75rem 2rem;
+  }
+
+  .breadcrumb {
+    margin-bottom: 1.25rem;
+  }
+
+  .workshop-body,
+  .workshop-hero--with-cover .workshop-hero-grid {
+    width: calc(100% - 2rem);
+  }
+
+  .workshop-hero--with-cover .workshop-hero-grid {
+    margin-top: -2.5rem;
+  }
+
+  .workshop-hero-copy,
+  .workshop-hero .booking-card {
+    padding: 1.125rem;
+  }
+
+  .workshop-body h2 {
+    margin-top: 2rem;
+    font-size: 1.75rem;
+  }
+
+  .footer-grid {
+    column-gap: 1rem;
+    row-gap: 1.25rem;
+  }
+
+  .footer-bottom {
+    gap: 0.5rem 1rem;
+    line-height: 1.6;
+  }
+}
 
 .admin-table td .filter{display:block;margin-top:0.625rem}.admin-panel .price{font-size:1.5rem;margin:1.25rem 0}.admin-panel select{max-width:100%}

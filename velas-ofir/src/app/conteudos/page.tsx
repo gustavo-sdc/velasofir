@@ -25,7 +25,7 @@ export default async function Content() {
   const [featured, ...stories] = items;
 
   return (
-    <main className="mx-auto min-h-[60vh] w-[80%] max-w-[90rem] pb-[8vh] pt-[3vh] md:pt-[5vh]">
+    <main className="mx-auto min-h-[60vh] w-[calc(100%-2rem)] max-w-[90rem] pb-[8vh] pt-[3vh] md:w-[80%] md:pt-[5vh]">
       <Breadcrumb items={[{ title: "Inspire-se" }]} />
       <header className="max-w-[43rem] py-6 pb-10 md:py-10 md:pb-14">
         <span className="mb-3 block text-[0.62rem] font-medium uppercase tracking-[0.16em] text-[#777]">O universo Ofir</span>

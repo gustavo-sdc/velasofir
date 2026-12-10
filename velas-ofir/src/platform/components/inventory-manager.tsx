@@ -22,6 +22,7 @@ export type ProductRow = {
   production_days: number | null;
   published: boolean;
   payment_preference: string;
+  highlight: boolean;
 };
 export type WorkshopRow = {
   youtube_videos: string[];
@@ -88,6 +89,7 @@ export function InventoryManager({
       production_days: editingProduct.production_days ?? "",
       accepts_orders: editingProduct.accepts_orders,
       published: editingProduct.published,
+      highlight: editingProduct.highlight,
       payment_preference: editingProduct.payment_preference ?? "standard",
     };
     for (const [name, value] of Object.entries(values)) {
@@ -207,6 +209,7 @@ export function InventoryManager({
           ? Number(data.production_days)
           : null,
         published: data.published === "on",
+        highlight: data.highlight === "on",
       };
     else {
       const raw = String(data.starts_at); // A equipe informa explicitamente o horário de Brasília, independente do computador.
@@ -487,6 +490,12 @@ export function InventoryManager({
                       editingProduct?.payment_preference ?? "standard"
                     }
                   />
+                  <p className="small">
+                    <label>
+                      <input name="highlight" type="checkbox" /> Highlight —
+                      exibir nos carrosséis da Home e da Loja
+                    </label>
+                  </p>
                   <p className="small">
                     <label>
                       <input name="published" type="checkbox" /> Publicar no

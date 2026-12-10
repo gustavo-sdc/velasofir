@@ -25,7 +25,7 @@ export function WorkshopShowcaseScroller({ items }: { items: Workshop[] }) {
 
   return (
     <section
-      className="relative mb-12 -mx-[3vw] overflow-x-clip md:-mx-[5vw]"
+      className="relative mb-12 w-mx-[6vw] overflow-x-clip md:-mx-[5vw]"
       aria-label="Workshops em destaque"
     >
       <div className="relative mx-auto my-2 aspect-[2/1] w-full md:my-3 md:aspect-[2.1/1]" aria-label="Workshops em destaque">
@@ -49,14 +49,14 @@ export function WorkshopShowcaseScroller({ items }: { items: Workshop[] }) {
                   ? "left"
                   : "hidden";
             const positionClass = {
-              center: "left-[12%] z-20 w-[76%] scale-100 opacity-100 shadow-[0_1rem_2.5rem_rgba(36,36,32,0.2)]",
-              left: "left-[-12%] z-10 w-[56%] scale-[0.84] opacity-70",
-              right: "left-[56%] z-10 w-[56%] scale-[0.84] opacity-70",
+              center: "left-[12%] z-20 w-[70%] scale-100 opacity-100 shadow-[0_1rem_2.5rem_rgba(36,36,32,0.2)]",
+              left: "left-0 z-10 w-[46%] scale-[0.84] opacity-70",
+              right: "left-[54%] z-10 w-[46%] scale-[0.84] opacity-70",
               hidden: "left-1/2 z-0 w-[56%] scale-[0.7] opacity-0 pointer-events-none",
             }[position];
             return (
               <Link
-                className={`absolute top-1/2 block aspect-[16/10] -translate-y-1/2 overflow-hidden rounded-xl bg-[#eeeae2] shadow-[0_0.5rem_1.5rem_rgba(36,36,32,0.2)] transition-all duration-500 ease-in-out md:aspect-[16/9] md:rounded-2xl ${positionClass}`}
+                className={`absolute top-1/2 block aspect-16/10 -translate-y-1/2 overflow-hidden rounded-2xl bg-[#eeeae2] shadow-[0_0.5rem_1.5rem_rgba(36,36,32,0.2)] transition-all duration-500 ease-in-out md:aspect-[16/9] md:rounded-3xl ${positionClass}`}
                 href={`/workshops/${event.slug}`}
                 key={event.id}
                 aria-current={position === "center" ? "true" : undefined}

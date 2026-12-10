@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JsonLd } from "@/platform/components/shell";
 import { site } from "@/platform/site";
 import "./globals.css";
 import "./brand.css";
+import "./ofir-home.css";
 import { SiteFrame } from "@/platform/components/site-frame";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary", title: site.name, description: site.description },
 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({
   children,
 }: {

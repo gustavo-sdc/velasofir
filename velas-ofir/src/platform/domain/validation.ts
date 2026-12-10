@@ -34,6 +34,7 @@ export const productInput = z
     image,
     images: z.array(image).max(8).default([]),
     published: z.boolean(),
+    highlight: z.boolean().default(false),
     payment_preference: paymentPreference.default("standard"),
   })
   .refine((p) => !p.accepts_orders || p.production_days !== null, {
